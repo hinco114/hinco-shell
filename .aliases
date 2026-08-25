@@ -1,0 +1,23 @@
+# ~/.aliases for hinco-shell
+
+# 기본 명령어 커스텀
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# 안전 구문
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# Git 유용한 단축키
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+
+# 시스템 / 유틸리티
+alias cls='clear'
+alias myip='curl ifconfig.me'
