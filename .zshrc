@@ -4,7 +4,17 @@
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info"
 
-# 2. zsh 플러그인 로드
+# 2. kubectl 및 git 자동완성/완성 기능 로드
+if command -v kubectl &>/dev/null; then
+    source <(kubectl completion zsh)
+    alias k='kubectl'
+    complete -o default -F __start_kubectl k
+fi
+
+# git zsh completion (zsh 내장 compinit 사용)
+autoload -Uz compinit && compinit -i
+
+# 3. zsh 플러그인 로드
 [ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 [ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 

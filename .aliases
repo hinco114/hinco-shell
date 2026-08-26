@@ -17,6 +17,17 @@ alias ga='git add'
 alias gc='git commit -m'
 alias gp='git push'
 alias gl='git log --oneline --graph --decorate'
+alias gco='git checkout'
+alias ggpush='git push origin $(git rev-parse --abbrev-ref HEAD)'
+
+# kubectl 단축키 (k는 .zshrc에서 completion과 함께 설정됨)
+alias kg='kubectl get'
+alias kgp='kubectl get pods'
+alias kgs='kubectl get svc'
+alias kgd='kubectl get deployments'
+alias kd='kubectl describe'
+alias kl='kubectl logs'
+alias ke='kubectl exec -it'
 
 # 시스템 / 유틸리티
 alias cls='clear'
