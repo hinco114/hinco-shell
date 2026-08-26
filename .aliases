@@ -18,7 +18,7 @@ alias gc='git commit -m'
 alias gp='git push'
 alias gl='git log --oneline --graph --decorate'
 alias gco='git checkout'
-alias ggpush='git push origin $(git rev-parse --abbrev-ref HEAD)'
+alias ggpush='git push origin $(git branch --show-current)'
 
 # kubectl 단축키 (k는 .zshrc에서 completion과 함께 설정됨)
 alias kg='kubectl get'
