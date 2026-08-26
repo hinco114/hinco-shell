@@ -11,6 +11,11 @@ if command -v kubectl &>/dev/null; then
     complete -o default -F __start_kubectl k
 fi
 
+# direnv hook zsh
+if command -v direnv &>/dev/null; then
+    eval "$(direnv hook zsh)"
+fi
+
 # git zsh completion (zsh 내장 compinit 사용)
 autoload -Uz compinit && compinit -i
 

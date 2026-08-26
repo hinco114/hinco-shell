@@ -18,9 +18,9 @@ install_package() {
     if command -v apt-get &>/dev/null; then
         sudo apt-get update && sudo apt-get install -y "$PACKAGE"
     elif command -v yum &>/dev/null; then
-        sudo yum install -y "$PACKAGE"
+        sudo yum install -y "$PACKAGE" 2>/dev/null || true
     elif command -v dnf &>/dev/null; then
-        sudo dnf install -y --allowerasing "$PACKAGE"
+        sudo dnf install -y --allowerasing "$PACKAGE" 2>/dev/null || true
     elif command -v brew &>/dev/null; then
         brew install "$PACKAGE"
     else
@@ -32,6 +32,13 @@ install_package() {
 install_package git
 install_package curl
 install_package zsh
+install_package direnv
+
+# direnv 바이너리 직접 설치 fallback (패키지 매니저에 direnv가 없는 배포판 대응)
+if ! command -v direnv &>/dev/null; then
+    echo "🔍 direnv 바이너리 직접 설치 중..."
+    eval "$(curl -sfL https://direnv.net/install.sh)" || true
+fi
 
 # 3. 기본 쉘을 zsh로 변경
 echo "🔄 기본 쉘을 zsh로 변경 시도..."
