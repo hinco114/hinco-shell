@@ -70,8 +70,9 @@ else
     echo "✅ fzf 이미 설치되어 있습니다."
 fi
 
-# 5. zsh 플러그인 설치 (zsh-autosuggestions & zsh-syntax-highlighting)
+# 5. zsh 플러그인 설치 (zsh-autosuggestions, zsh-syntax-highlighting, zsh-completions)
 mkdir -p "$HOME/.zsh"
+mkdir -p "$HOME/.local/bin"
 
 if [ ! -d "$HOME/.zsh/zsh-autosuggestions" ]; then
     echo "🔌 zsh-autosuggestions 설치 중..."
@@ -85,6 +86,42 @@ if [ ! -d "$HOME/.zsh/zsh-syntax-highlighting" ]; then
     git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$HOME/.zsh/zsh-syntax-highlighting"
 else
     echo "✅ zsh-syntax-highlighting 이미 설치되어 있습니다."
+fi
+
+if [ ! -d "$HOME/.zsh/zsh-completions" ]; then
+    echo "🔌 zsh-completions 설치 중..."
+    git clone --depth 1 https://github.com/zsh-users/zsh-completions "$HOME/.zsh/zsh-completions"
+else
+    echo "✅ zsh-completions 이미 설치되어 있습니다."
+fi
+
+# 5-1. zoxide 설치
+install_package zoxide
+if ! command -v zoxide &>/dev/null; then
+    echo "🔍 zoxide 바이너리 직접 설치 중..."
+    curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash -s -- --bin-dir "$HOME/.local/bin" 2>/dev/null || true
+fi
+
+# 5-2. eza 설치
+install_package eza
+if ! command -v eza &>/dev/null; then
+    echo "🔍 eza 바이너리 직접 설치 중..."
+    ARCH=$(uname -m)
+    case "$ARCH" in
+        x86_64)  EZA_ARCH="x86_64-unknown-linux-gnu" ;;
+        aarch64) EZA_ARCH="aarch64-unknown-linux-gnu" ;;
+        *)       EZA_ARCH="" ;;
+    esac
+    if [ -n "$EZA_ARCH" ]; then
+        curl -sL "https://github.com/eza-community/eza/releases/latest/download/eza_${EZA_ARCH}.tar.gz" | tar -xz -C "$HOME/.local/bin" 2>/dev/null || true
+    fi
+fi
+
+# 5-3. starship 설치
+install_package starship
+if ! command -v starship &>/dev/null; then
+    echo "🔍 starship 바이너리 직접 설치 중..."
+    curl -sS https://starship.rs/install.sh | sh -s -- -y --bin-dir "$HOME/.local/bin" 2>/dev/null || true
 fi
 
 # 6. hinco-shell 저장소 클론 및 동기화

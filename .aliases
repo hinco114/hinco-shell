@@ -1,9 +1,17 @@
 # ~/.aliases for hinco-shell
 
 # 기본 명령어 커스텀
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+if command -v eza &>/dev/null; then
+    alias ls='eza'
+    alias ll='eza -la --git'
+    alias la='eza -a'
+    alias l='eza -lbF'
+    alias tree='eza --tree'
+else
+    alias ll='ls -alF'
+    alias la='ls -A'
+    alias l='ls -CF'
+fi
 
 # 안전 구문
 alias rm='rm -i'
