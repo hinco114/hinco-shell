@@ -87,17 +87,18 @@ else
     echo "✅ zsh-syntax-highlighting 이미 설치되어 있습니다."
 fi
 
-# 6. hinco-shell 저장소 클론 (원라인 curl 스크립트 실행 시 대응)
-if [ ! -d "$DOTFILES_DIR" ]; then
-    if [ -d "$(dirname "$0")/.git" ]; then
-        echo "📂 현재 디렉토리를 $DOTFILES_DIR 위치로 동기화합니다."
-        mkdir -p "$DOTFILES_DIR"
-        cp -r "$(dirname "$0")"/* "$DOTFILES_DIR"/ 2>/dev/null || true
-        cp -r "$(dirname "$0")"/.* "$DOTFILES_DIR"/ 2>/dev/null || true
-    else
-        echo "📥 hinco-shell 저장소 클론 중..."
-        git clone "$REPO_URL" "$DOTFILES_DIR" || true
-    fi
+# 6. hinco-shell 저장소 클론 및 동기화
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ "$SCRIPT_DIR" != "$DOTFILES_DIR" ] && [ -d "$SCRIPT_DIR/.git" ]; then
+    echo "📂 $SCRIPT_DIR 의 최신 파일들을 $DOTFILES_DIR 위치로 동기화합니다."
+    mkdir -p "$DOTFILES_DIR"
+    cp -f "$SCRIPT_DIR/.zshrc" "$DOTFILES_DIR/.zshrc" 2>/dev/null || true
+    cp -f "$SCRIPT_DIR/.aliases" "$DOTFILES_DIR/.aliases" 2>/dev/null || true
+    cp -f "$SCRIPT_DIR/install.sh" "$DOTFILES_DIR/install.sh" 2>/dev/null || true
+elif [ ! -d "$DOTFILES_DIR" ]; then
+    echo "📥 hinco-shell 저장소 클론 중..."
+    git clone "$REPO_URL" "$DOTFILES_DIR" || true
 fi
 
 # 7. 설정 파일 백업 및 심볼릭 링크 생성
